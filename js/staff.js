@@ -56,7 +56,9 @@ async function historyList() {
           "</b> " +
           (i.action === "Granted" || i.action === "Sent" ? "to" : "from") +
           " " +
-          (i.badge==="@SYSTEM announcement" ? "all members" : name(i.target)) +
+          (i.badge === "@SYSTEM announcement"
+            ? "all members"
+            : name(i.target)) +
           "<br><time>" +
           esc(new Date(i.created_at).toLocaleString()) +
           "</time></div>",
@@ -213,10 +215,23 @@ boot(async () => {
     const nav = get("notice").previousElementSibling;
     nav.insertAdjacentHTML(
       "beforeend",
-      '<a class="btn alt" href="owner/?tab=system">System account</a>',
+      '<a class="btn alt" href="owner/?tab=system">System account</a> <a class="btn alt" href="owner/?tab=test">Test account</a>',
     );
     if (new URLSearchParams(location.search).get("tab") === "system")
       return systemTab();
+    if (new URLSearchParams(location.search).get("tab") === "test") {
+      page(
+        "Test account",
+        '<a class="text" href="owner/">← Owner panel</a><div class="desk"><article class="panel"><h3>@TEST</h3><p>Website only · Standard member</p><button id="enterTest">Log in as @TEST</button></article><article class="panel"><h3>Private testing</h3><p>Try profiles, publishing and notifications in this tab. Changes stay in this browser. Switching back clears your test data.</p></article></div>',
+      );
+      get("enterTest").onclick = () => {
+        clearTest();
+        sessionStorage.removeItem("astra.sender");
+        sessionStorage.setItem("astra.test", user.id);
+        go("account/profile/");
+      };
+      return;
+    }
   }
   let timeout,
     busy = false;

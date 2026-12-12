@@ -25,7 +25,7 @@ Astra Launcher is an upcoming gaming platform that brings game distribution, lib
 - Guest Mode and Astra Accounts
 
 ## Download & Installation
-Visit [Releases](https://github.com/officialastra/astra/releases), select the latest stable release and download the appropriate installer under **Assets**.
+Visit [Releases](https://github.com/officialastra/astra/releases), open the version you want and download the installer for your operating system.
 
 | Platform | Package | Status |
 |---|---|---|

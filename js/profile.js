@@ -3,7 +3,9 @@ async function account(id) {
     "Your account",
     '<div class="row"><a href="account/library/" class="btn">My library</a><a class="btn alt" href="account/settings/">Settings</a><button class="alt" id="out">Sign out</button></div><div id="edit"><p>Loading profile…</p></div>',
   );
+  if (isTest) document.querySelector("#out").textContent = "Exit test account";
   document.querySelector("#out").onclick = async () => {
+    if (isTest) return exitTest();
     let r = await db.auth.signOut({ scope: "local" });
     if (r.error) alert(r.error.message);
     else go("./");
@@ -28,6 +30,7 @@ async function account(id) {
     '</textarea></label><button>Save profile</button><output role="status"></output></form>';
   let form = main.querySelector("form"),
     img = form.querySelector("img");
+  if (isTest) form.elements.username.readOnly = true;
   function preview(blob) {
     if (id !== serial) return;
     if (avatarURL) URL.revokeObjectURL(avatarURL);
@@ -45,6 +48,13 @@ async function account(id) {
       )
     )
       throw Error("@SYSTEM is reserved for the automated account.");
+    if (
+      !isTest &&
+      [f.get("username"), f.get("display_name")].some(
+        (x) => x.replace(/[\s@]/g, "").toLowerCase() === "test",
+      )
+    )
+      throw Error("@TEST is reserved for website testing.");
     let file = f.get("avatar");
     if (file.size > 2097152) throw Error("Choose an image under 2 MB.");
     f.delete("avatar");

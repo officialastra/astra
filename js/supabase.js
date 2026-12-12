@@ -1,1 +1,2 @@
-const db = supabase.createClient(...project);
+let db = supabase.createClient(...project);
+let isTest = false;

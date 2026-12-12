@@ -98,7 +98,9 @@ boot(async () => {
       );
       form.reset();
       sync();
-      o.textContent = "Submitted for review.";
+      o.textContent = isTest
+        ? "Saved in this test tab."
+        : "Submitted for review.";
       await load();
     });
   }

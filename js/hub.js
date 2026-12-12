@@ -10,6 +10,26 @@ async function headerTools() {
       "afterbegin",
       '<a class="bell" aria-label="Notifications" href="account/notifications/"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0"/></svg><b id="count"></b></a>',
     );
+    if (isTest) {
+      ac.textContent = "@TEST";
+      bar.insertAdjacentHTML(
+        "beforeend",
+        '<button id="resetTest" class="alt">Reset test data</button><button id="backOwner">Switch back to owner</button>',
+      );
+      el("backOwner").onclick = exitTest;
+      el("resetTest").onclick = () => {
+        if (confirm("Clear test data in this tab?")) {
+          sessionStorage.removeItem("astra.sandbox");
+          location.reload();
+        }
+      };
+      document
+        .querySelector("header")
+        .insertAdjacentHTML(
+          "afterend",
+          '<div class="siteNotice">@TEST · Website only · Changes stay in this tab</div>',
+        );
+    }
     const role = await roleOf(user.id);
     if (role)
       bar.insertAdjacentHTML(
@@ -112,13 +132,11 @@ function contactForm(container, title, recipient) {
       return;
     }
     check(
-      await db
-        .from("web_notices")
-        .insert({
-          recipient,
-          body: f.get("body"),
-          ...(system ? { service_handle: "SYSTEM" } : {}),
-        }),
+      await db.from("web_notices").insert({
+        recipient,
+        body: f.get("body"),
+        ...(system ? { service_handle: "SYSTEM" } : {}),
+      }),
     );
     form.reset();
     o.textContent = "Sent.";
@@ -136,6 +154,6 @@ db.auth.onAuthStateChange((event) => {
   if (event === "SIGNED_OUT") sessionStorage.removeItem("astra.sender");
 });
 // Refresh the visible sender when Back restores an older form.
-window.addEventListener("pageshow",event=>{
-  if(event.persisted) location.reload()
-})
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) location.reload();
+});

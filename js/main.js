@@ -40,6 +40,21 @@ function submit(form, fn) {
 async function boot(run) {
   try {
     user = check(await db.auth.getSession()).session?.user;
+    if (sessionStorage.getItem("astra.test")) {
+      if (
+        user &&
+        sessionStorage.getItem("astra.test") === user.id &&
+        (await roleOf(user.id)) === "Owner"
+      ) {
+        const { testClient } = await import("./test-client.js?v=6");
+        user = { id: "local-web-test", email: "Website test account" };
+        db = testClient();
+        isTest = true;
+        window.addEventListener("pageshow", (event) => {
+          if (event.persisted) location.reload();
+        });
+      } else clearTest();
+    }
     if (user) {
       ac.href = "account/profile/";
       ac.textContent = "Account";
@@ -60,5 +75,16 @@ async function boot(run) {
   }
 }
 db.auth.onAuthStateChange((event) => {
-  if (event === "SIGNED_OUT") setTimeout(() => go("./"), 0);
+  if (event === "SIGNED_OUT") {
+    clearTest();
+    setTimeout(() => go("./"), 0);
+  }
 });
+function clearTest() {
+  sessionStorage.removeItem("astra.test");
+  sessionStorage.removeItem("astra.sandbox");
+}
+function exitTest() {
+  clearTest();
+  go("owner/");
+}

@@ -1,4 +1,11 @@
 boot(async () => {
+  if (isTest) {
+    page(
+      "Test settings",
+      '<p>@TEST has no email, password or sign-in sessions of its own.</p><a class="btn" href="account/profile/">Edit test profile</a>',
+    );
+    return;
+  }
   document.querySelector("#email").textContent = user.email;
   submit(document.querySelector("form"), async (f, o) => {
     if (f.get("new") !== f.get("repeat"))
