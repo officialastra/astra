@@ -40,3 +40,75 @@ form a {
 .form p {
   overflow-wrap: anywhere;
 }
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 22px;
+}
+.badge {
+  background: #102340;
+  color: #87c3ff;
+  border: 1px solid #245287;
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-weight: bold;
+  font-size: 13px;
+}
+.Owner {
+  color: #ffd678;
+  background: #2c2414;
+  border-color: #876629;
+}
+.Admin {
+  color: #ff9eac;
+  background: #351923;
+  border-color: #814057;
+}
+.Verified,
+.badges button[aria-pressed="true"] {
+  color: white;
+  background: #135bd3;
+}
+.desk {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: 22px;
+  margin: 24px 0;
+}
+.member {
+  background: #0b1321;
+  width: 100%;
+  display: grid;
+  justify-content: start;
+  text-align: left;
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
+}
+.member span,
+time {
+  color: #9eb2ce;
+  font-weight: 400;
+}
+#results {
+  max-height: 400px;
+  overflow: auto;
+}
+#roster {
+  margin-bottom: 26px;
+}
+.audit {
+  padding: 12px 0;
+  border-top: 1px solid #273449;
+}
+.audit time {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .desk {
+    grid-template-columns: 1fr;
+  }
+  #results {
+    max-height: 180px;
+  }
+}

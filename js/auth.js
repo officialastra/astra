@@ -30,10 +30,21 @@ function login(create) {
 }
 
 const requested = new URLSearchParams(location.search).get("next") || "";
-const next=["games","mods","library","settings"].includes(requested)?requested:"";
+const next = [
+  "games",
+  "mods",
+  "library",
+  "settings",
+  "owner",
+  "admin",
+].includes(requested)
+  ? requested
+  : "";
 const target =
   {
     games: "games/",
+    owner: "owner/",
+    admin: "admin/",
     mods: "mods/",
     library: "account/library/",
     settings: "account/settings/",

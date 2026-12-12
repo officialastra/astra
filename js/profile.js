@@ -83,4 +83,7 @@ async function account(id) {
     }
   }
 }
-boot(() => account(1));
+boot(async () => {
+  await account(1);
+  await showProfileAccess();
+});
