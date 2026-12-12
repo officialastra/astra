@@ -247,3 +247,148 @@ nav a:hover {
   border-radius: 12px;
   margin-bottom: 32px;
 }
+[hidden] {
+  display: none !important;
+}
+.toolbar,
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.legal {
+  margin-top: 20px;
+}
+.toolbar {
+  font-size: 13px;
+}
+.stafflink {
+  color: #89bbff;
+  font-weight: bold;
+}
+.bell {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 8px;
+}
+.bell b:not(:empty) {
+  border-radius: 8px;
+  background: #146bee;
+  padding: 1px 5px;
+}
+header nav {
+  gap: 18px;
+}
+header .row {
+  gap: 12px;
+  padding: 12px 0;
+}
+.siteNotice {
+  background: #0c3880;
+  color: white;
+  padding: 10px 5%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.policy {
+  max-width: 790px;
+}
+.policy h1 {
+  font-size: clamp(38px, 6vw, 62px);
+  margin-bottom: 32px;
+}
+.policy h2 {
+  font-size: 23px;
+  margin: 30px 0 10px;
+}
+.policy a:not(.btn) {
+  color: #82bbff;
+}
+.policy li {
+  margin-bottom: 16px;
+  color: #b5c5de;
+}
+.tick {
+  display: block;
+  margin: 12px 0 18px;
+}
+.tick input {
+  width: auto;
+  margin: 0 6px 0 0;
+  accent-color: #287eff;
+}
+select {
+  width: 100%;
+  background: #101827;
+  border: 1px solid #394a62;
+  border-radius: 8px;
+  padding: 12px;
+  margin: 6px 0 15px;
+  font: inherit;
+}
+.lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.unread {
+  border-left: 3px solid #3d90ff;
+}
+.compose {
+  border-top: 1px solid #25354c;
+  margin-top: 22px;
+  padding-top: 22px;
+}
+.compose h3 {
+  font-size: 17px;
+}
+.extras article,
+#mine > * {
+  margin-bottom: 18px;
+}
+.review {
+  background: #080f1c;
+  padding: 16px;
+  border-radius: 14px;
+}
+.review > button {
+  margin: 4px;
+}
+.review .compose {
+  max-width: 600px;
+}
+.panel .row + p {
+  margin-top: 12px;
+}
+.desk:has(#entry) {
+  grid-template-columns: 1.2fr 1fr;
+}
+@media (max-width: 1060px) {
+  header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  header .row {
+    justify-content: center;
+  }
+  .toolbar {
+    justify-content: center;
+  }
+}
+@media (max-width: 760px) {
+  .desk:has(#entry) {
+    grid-template-columns: 1fr;
+  }
+  .toolbar,
+  header nav {
+    gap: 10px;
+  }
+  .stafflink {
+    font-size: 12px;
+  }
+  header nav {
+    flex-wrap: wrap;
+  }
+}

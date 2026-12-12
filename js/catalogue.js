@@ -19,27 +19,44 @@ async function catalogue(tab, id) {
             : "*",
       ),
   );
+  if (tab !== "library") {
+    const posts = check(
+      await db
+        .from("web_posts")
+        .select("*,profiles(username)")
+        .eq("kind", tab === "games" ? "Game" : "Mod")
+        .eq("state", "Published")
+        .order("created_at", { ascending: false }),
+    );
+    items = [...posts, ...items];
+    q.insertAdjacentHTML(
+      "beforebegin",
+      '<p><a class="text" href="publish/">Submit a game or mod →</a></p>',
+    );
+  }
   if (id !== serial) return;
   q.oninput = () => {
     list.innerHTML =
       items
         .filter((i) =>
-          [i.title, i.games?.title, i.description]
+          [i.title, i.game, i.games?.title, i.description]
             .join(" ")
             .toLowerCase()
             .includes(q.value.toLowerCase()),
         )
-        .map(
-          (i) =>
-            '<article class="panel"><h3>' +
-            esc(i.title || i.games?.title) +
-            "</h3>" +
-            esc(i.description || "") +
-            "<p>" +
-            esc(
-              i.source || (i.version ? i.games?.title + " · " + i.version : ""),
-            ) +
-            "</p></article>",
+        .map((i) =>
+          i.kind
+            ? listing(i)
+            : '<article class="panel"><h3>' +
+              esc(i.title || i.games?.title) +
+              "</h3>" +
+              esc(i.description || "") +
+              "<p>" +
+              esc(
+                i.source ||
+                  (i.version ? i.games?.title + " · " + i.version : ""),
+              ) +
+              "</p></article>",
         )
         .join("") ||
       "<p>" +

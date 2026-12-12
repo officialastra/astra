@@ -6,7 +6,11 @@ function login(create) {
       title +
       '</h2><label>Email<input type="email" name="email" autocomplete="email" required></label><label>Password<input type="password" name="password" minlength="8" placeholder="At least 8 characters" autocomplete="' +
       (create ? "new" : "current") +
-      '-password" required></label><button>' +
+      '-password" required></label>' +
+      (create
+        ? '<label class="tick"><input type="checkbox" required> I agree to the <a class="text" href="terms/">Terms</a> and have read the <a class="text" href="privacy/">privacy policy</a>.</label>'
+        : "") +
+      "<button>" +
       title +
       '</button><output role="status"></output><a class="text" href="' +
       (create
@@ -31,6 +35,8 @@ function login(create) {
 
 const requested = new URLSearchParams(location.search).get("next") || "";
 const next = [
+  "inbox",
+  "publish",
   "games",
   "mods",
   "library",
@@ -42,6 +48,8 @@ const next = [
   : "";
 const target =
   {
+    inbox: "account/notifications/",
+    publish: "publish/",
     games: "games/",
     owner: "owner/",
     admin: "admin/",

@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8" />
     <base href="../" />
-    <title>Privacy · Astra Studios</title>
+    <title>Privacy policy · Astra Studios</title>
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="theme-color" content="#04070d" />
     <link rel="icon" href="assets/icons/Astra-Icon.svg" />
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/account.css" />
-    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/styles.css?v=3" />
+    <link rel="stylesheet" href="css/account.css?v=3" />
+    <link rel="stylesheet" href="css/responsive.css?v=3" />
   </head>
   <body data-page="privacy">
     <header>
@@ -20,27 +20,63 @@
         <nav>
           <a href="./">Overview</a><a href="downloads/">Downloads</a
           ><a href="games/">Games</a><a href="mods/">Mods</a
-          ><a href="community/">Community</a>
+          ><a href="community/">Community</a> <a href="publish/">Publish</a>
         </nav>
         <a class="btn alt" id="account" href="account/login/">Sign in</a>
       </div>
     </header>
     <main>
-      <section class="wrap">
-        <h2>Privacy</h2>
+      <section class="wrap policy">
+        <small>Astra Studios</small>
+        <h1>Privacy policy</h1>
+        <p>Effective December 12, 2026 · Astra Studios</p>
+        <h2>What we collect</h2>
         <p>
-          GitHub Pages hosts this site. Supabase stores your account, session
-          and profile data. Your browser keeps a session until you sign out or
-          it expires.
+          Supabase handles email and password sign-in and stores your account
+          ID, profile, avatar, badges, library and account activity. Sessions
+          are saved in your browser so you stay signed in. Email ownership is
+          not currently verified. Do not rely on a display name or email alone
+          to identify someone.
+        </p>
+        <h2>What other people can see</h2>
+        <p>
+          Signed-in members can access usernames, display names, bios, avatars
+          and badges. Approved listings share the author, version, description
+          and project link with members. Submitted project details are visible
+          to reviewers. Keep personal information out of public fields.
+        </p>
+        <h2>Administration and support</h2>
+        <p>
+          We store submissions, review status, restrictions, notifications, read
+          receipts and activity logs to manage publishing and account access.
+          Owner and admin accounts review submissions. The owner can read
+          private account requests and respond. Database operators may access
+          stored data for service administration.
+        </p>
+        <h2>Service providers</h2>
+        <p>
+          GitHub Pages serves the website. Downloads checks GitHub Releases.
+          Hosting providers receive connection details such as your IP address.
+          Our Supabase database is in Ohio, United States. Data may be processed
+          outside your country. GitHub discussions and issues are public.
+          External project sites have their own privacy practices.
+        </p>
+        <h2>Your choices</h2>
+        <p>
+          Update your profile, remove your avatar, withdraw a listing or sign
+          out. Withdrawing removes a listing from the catalogue. It does not
+          erase the submission record. We retain account information while in
+          use and may retain moderation and support records for security or
+          legal needs.
         </p>
         <p>
-          Signed-in members can access profile names, bios and avatars. Keep
-          personal information out of those fields. The website requests release
-          information from GitHub when you visit Downloads.
-        </p>
-        <p>
-          GitHub Discussions and Issues are public. Remove sensitive details
-          from logs before posting them.
+          Use <a href="account/settings/">Settings → Private requests</a> for
+          access, corrections or deletion. Requests are reviewed manually. If
+          you cannot sign in,
+          <a href="https://github.com/officialastra/astra/discussions"
+            >ask for a support contact</a
+          >
+          without sharing personal details.
         </p>
       </section>
     </main>
@@ -50,14 +86,21 @@
         ><a href="https://github.com/officialastra/astra">GitHub ↗</a
         ><a href="community/">Support</a>
       </div>
+      <div class="wrap row legal">
+        <a href="guidelines/">Publishing guidelines</a
+        ><a href="terms/">Terms of Service</a
+        ><a href="privacy/">Privacy policy</a>
+      </div>
     </footer>
     <noscript
       >Enable JavaScript to use Astra Accounts and check downloads.</noscript
     >
     <script src="js/vendor/supabase-2.95.3.js"></script>
-    <script src="js/config.js"></script>
-    <script src="js/supabase.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/config.js?v=3"></script>
+    <script src="js/supabase.js?v=3"></script>
+    <script src="js/main.js?v=3"></script>
+    <script src="js/badges.js?v=3"></script>
+    <script src="js/hub.js?v=3"></script>
     <script>
       boot();
     </script>

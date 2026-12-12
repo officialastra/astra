@@ -50,6 +50,7 @@ async function boot(run) {
       );
       return;
     }
+    headerTools().catch(console.error);
     await run?.();
   } catch (err) {
     page(

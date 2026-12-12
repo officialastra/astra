@@ -144,7 +144,9 @@ async function selectMember(id) {
         .join("") +
       "</div>";
   }
+  await memberControls(panel, id, role);
 }
+// Staff member tools
 async function change(btn) {
   const { id, username } = selected,
     b = btn.dataset.change,
@@ -232,4 +234,155 @@ boot(async () => {
   };
   await find();
   if (managing) await historyList();
+  await staffTools();
 });
+async function memberControls(panel, id, role) {
+  if (!role) {
+    let limit = check(
+      await db.from("web_limits").select("*").eq("user_id", id).maybeSingle(),
+    );
+    panel.insertAdjacentHTML(
+      "beforeend",
+      '<div class="compose"><h3>Publishing access</h3><p>' +
+        esc(limit?.reason || "Submissions allowed") +
+        '</p><button class="alt" id="restrict">' +
+        (limit ? "Restore publishing" : "Pause publishing") +
+        "</button></div>",
+    );
+    get("restrict").onclick = async () => {
+      try {
+        if (limit) {
+          if (!confirm("Restore publishing access?")) return;
+          check(
+            await db
+              .from("web_limits")
+              .delete()
+              .eq("user_id", id)
+              .select()
+              .single(),
+          );
+        } else {
+          let reason = prompt(
+            "Why are submissions being paused? The member will see this reason.",
+          );
+          if (!reason?.trim()) return;
+          check(await db.from("web_limits").insert({ user_id: id, reason }));
+        }
+        if (selected?.id === id) await selectMember(id);
+        if (managing) await historyList();
+      } catch (e) {
+        get("notice").textContent = e.message;
+      }
+    };
+  }
+  if (id !== user.id) contactForm(panel, "Notify member", id);
+}
+async function staffTools() {
+  const area = document.createElement("div");
+  area.className = "extras";
+  main.querySelector(".desk").after(area);
+  if (managing) {
+    const c = check(await db.from("web_controls").select("*").single());
+    area.innerHTML =
+      '<article class="panel"><h3>Website controls</h3><form id="controls"><label>Public banner · leave blank to hide<input name="banner" maxlength="240" value="' +
+      esc(c.banner) +
+      '"></label><label class="tick"><input type="checkbox" name="games" ' +
+      (c.games_open ? "checked" : "") +
+      '> Accept game submissions</label><label class="tick"><input type="checkbox" name="mods" ' +
+      (c.mods_open ? "checked" : "") +
+      '> Accept mod submissions</label><button>Save website settings</button><output role="status"></output></form></article><article class="panel" id="broadcast"></article><article class="panel"><h3>Private account requests</h3><div id="requests"></div></article>';
+    submit(get("controls"), async (f, o) => {
+      check(
+        await db
+          .from("web_controls")
+          .update({
+            banner: f.get("banner"),
+            games_open: f.has("games"),
+            mods_open: f.has("mods"),
+          })
+          .eq("id", 1)
+          .select()
+          .single(),
+      );
+      o.textContent = "Saved.";
+      location.reload();
+    });
+    contactForm(get("broadcast"), "Notify all members", null);
+    const requests = check(
+      await db
+        .from("web_requests")
+        .select("*")
+        .is("response", null)
+        .order("created_at"),
+    );
+    get("requests").textContent = requests.length ? "" : "No open requests.";
+    for (const x of requests) {
+      let form = document.createElement("form");
+      form.className = "compose";
+      form.innerHTML =
+        "<time>" +
+        dateOf(x.created_at) +
+        " · " +
+        esc(x.author) +
+        '</time><p class="lines">' +
+        esc(x.body) +
+        '</p><label>Reply<textarea required maxlength="600" name="reply"></textarea></label><button>Reply and close</button><output role="status"></output>';
+      get("requests").append(form);
+      submit(form, async (f, o) => {
+        check(
+          await db
+            .from("web_requests")
+            .update({ response: f.get("reply") })
+            .eq("id", x.id)
+            .select()
+            .single(),
+        );
+        form.replaceWith("Reply sent.");
+      });
+    }
+  } else {
+    area.innerHTML =
+      '<h3>Submission review</h3><p>Check the project page and <a class="text" href="guidelines/">publishing guidelines</a> before approval.</p><div id="queue"></div>';
+    let rows = check(
+      await db
+        .from("web_posts")
+        .select("*,profiles(username)")
+        .in("state", ["Pending", "Published"])
+        .order("state")
+        .order("created_at"),
+    );
+    get("queue").textContent = rows.length
+      ? ""
+      : "No pending or published listings.";
+    for (const x of rows) {
+      let box = document.createElement("article");
+      box.className = "review";
+      box.innerHTML = listing(x);
+      get("queue").append(box);
+      if (x.author === user.id && me !== "Owner") {
+        box.append("Another reviewer must handle this listing.");
+        continue;
+      }
+      for (const state of x.state === "Pending"
+        ? ["Published", "Changes requested"]
+        : ["Unpublished"]) {
+        let button = document.createElement("button");
+        button.textContent =
+          state === "Published"
+            ? "Approve and publish"
+            : state === "Unpublished"
+              ? "Unpublish"
+              : "Request changes";
+        button.onclick = async () => {
+          try {
+            if (await setPost(x.id, state)) location.reload();
+          } catch (err) {
+            alert(err.message);
+          }
+        };
+        box.append(button);
+      }
+      contactForm(box, "Message the creator", x.author);
+    }
+  }
+}
