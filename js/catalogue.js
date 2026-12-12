@@ -19,6 +19,12 @@ async function catalogue(tab, id) {
             : "*",
       ),
   );
+  if (tab === "library" && !isTest) {
+    q.insertAdjacentHTML("beforebegin",'<p><a class="btn alt" href="astra://library">Open Astra Launcher ↗</a></p>');
+    const desktop = await db.from("astra_desktop_games").select("id,title,source").order("title");
+    if(desktop.error) q.insertAdjacentHTML("beforebegin","<p>Desktop games could not be loaded.</p>");
+    else items = [...desktop.data.map(g=>({...g,desktop:true})), ...items];
+  }
   if (tab !== "library") {
     const posts = check(
       await db
@@ -56,7 +62,8 @@ async function catalogue(tab, id) {
                 i.source ||
                   (i.version ? i.games?.title + " · " + i.version : ""),
               ) +
-              "</p></article>",
+              "</p>" + (i.desktop && /^[a-f0-9-]{36}$/.test(i.id)
+                ? '<a class="btn alt" href="astra://play/'+i.id+'">Play in Astra ↗</a>' : '') + "</article>",
         )
         .join("") ||
       "<p>" +
