@@ -39,6 +39,12 @@ async function account(id) {
     if (f && f.size <= 2097152) preview(f);
   };
   submit(form, async (f, o) => {
+    if (
+      [f.get("username"), f.get("display_name")].some(
+        (x) => x.replace(/[\s@]/g, "").toLowerCase() === "system",
+      )
+    )
+      throw Error("@SYSTEM is reserved for the automated account.");
     let file = f.get("avatar");
     if (file.size > 2097152) throw Error("Choose an image under 2 MB.");
     f.delete("avatar");

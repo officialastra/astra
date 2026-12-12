@@ -10,6 +10,21 @@ boot(() => {
     const result = document.querySelector("#person");
     result.replaceChildren();
     const name = f.get("handle").trim().toLowerCase().replace(/^@/, "");
+    if (name === "system") {
+      const account = check(
+        await db
+          .from("astra_service_accounts")
+          .select("*")
+          .eq("handle", "SYSTEM")
+          .single(),
+      );
+      result.innerHTML =
+        '<h3>@SYSTEM</h3><div class="badges"><span class="badge Verified">✓ Official</span><span class="badge">Automated account</span></div><p>' +
+        esc(account.bio) +
+        "</p>";
+      o.textContent = "";
+      return;
+    }
     const p = check(
       await db
         .from("profiles")
@@ -33,4 +48,9 @@ boot(() => {
       esc(p.bio) +
       "</p>";
   });
+  if (location.hash === "#system") {
+    box.querySelector("input").value = "@SYSTEM";
+    box.querySelector("form").requestSubmit();
+    box.scrollIntoView();
+  }
 });

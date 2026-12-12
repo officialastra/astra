@@ -54,9 +54,9 @@ async function historyList() {
           " <b>" +
           esc(i.badge) +
           "</b> " +
-          (i.action === "Granted" ? "to" : "from") +
+          (i.action === "Granted" || i.action === "Sent" ? "to" : "from") +
           " " +
-          name(i.target) +
+          (i.badge==="@SYSTEM announcement" ? "all members" : name(i.target)) +
           "<br><time>" +
           esc(new Date(i.created_at).toLocaleString()) +
           "</time></div>",
@@ -209,6 +209,15 @@ boot(async () => {
         ? '<article class="panel"><h3>Admins</h3><div id="roster"></div><h3>Recent changes</h3><div id="history"></div></article>'
         : ""),
   );
+  if (managing) {
+    const nav = get("notice").previousElementSibling;
+    nav.insertAdjacentHTML(
+      "beforeend",
+      '<a class="btn alt" href="owner/?tab=system">System account</a>',
+    );
+    if (new URLSearchParams(location.search).get("tab") === "system")
+      return systemTab();
+  }
   let timeout,
     busy = false;
   get("filter").oninput = () => {
@@ -385,4 +394,53 @@ async function staffTools() {
       contactForm(box, "Message the creator", x.author);
     }
   }
+}
+async function systemTab() {
+  const profile = check(
+    await db
+      .from("astra_service_accounts")
+      .select("*")
+      .eq("handle", "SYSTEM")
+      .single(),
+  );
+  const active = actingSystem();
+  page(
+    "System account",
+    '<div class="row"><a class="text" href="owner/">← Owner panel</a><a class="text" href="admin/">Admin panel</a></div><div class="desk"><article class="panel"><h3>@SYSTEM</h3><span class="badge Verified">✓ Official</span> <span class="badge">Automated</span><p class="lines">' +
+      esc(profile.bio) +
+      '</p><button id="switchActor">' +
+      (active ? "Switch back to owner" : "Log in as @SYSTEM") +
+      '</button></article><article class="panel" id="sysCompose"></article></div><div id="sysBio"></div>',
+  );
+  get("switchActor").onclick = active
+    ? leaveSystem
+    : () => {
+        sessionStorage.setItem("astra.sender", user.id);
+        location.reload();
+      };
+  if (!active) {
+    get("sysCompose").innerHTML =
+      "<h3>System announcements</h3><p>Switch to @SYSTEM to send inbox announcements or update its profile. You’ll stay signed in as owner.</p>";
+    return;
+  }
+  contactForm(get("sysCompose"), "Announce to all members", null);
+  get("sysCompose").insertAdjacentHTML(
+    "beforeend",
+    '<p>For a private notification, select a member in the <a class="text" href="owner/">Owner panel</a>.</p>',
+  );
+  get("sysBio").innerHTML =
+    '<form class="panel"><h3>System profile</h3><label>Bio<textarea required name="bio" maxlength="300">' +
+    esc(profile.bio) +
+    '</textarea></label><button>Save bio</button><output role="status"></output></form>';
+  submit(get("sysBio").querySelector("form"), async (f, o) => {
+    check(
+      await db
+        .from("astra_service_accounts")
+        .update({ bio: f.get("bio") })
+        .eq("handle", "SYSTEM")
+        .select("handle")
+        .single(),
+    );
+    location.reload();
+  });
 }

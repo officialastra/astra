@@ -21,6 +21,13 @@ async function headerTools() {
         "afterbegin",
         '<a class="stafflink" href="owner/">Owner panel</a>',
       );
+    if (role === "Owner" && actingSystem()) {
+      bar.insertAdjacentHTML(
+        "afterend",
+        '<div class="row" id="asSystem"><a class="text" href="owner/?tab=system">Messaging as @SYSTEM</a><button class="alt" id="leaveSystem">Switch back to owner</button></div>',
+      );
+      el("leaveSystem").onclick = leaveSystem;
+    } else sessionStorage.removeItem("astra.sender");
     refreshCount().catch(console.error);
     setInterval(() => {
       if (!document.hidden) refreshCount().catch(console.error);
@@ -85,26 +92,50 @@ async function setPost(id, state) {
   return true;
 }
 function contactForm(container, title, recipient) {
+  const system = actingSystem();
   container.insertAdjacentHTML(
     "beforeend",
     '<form class="compose"><h3>' +
       esc(title) +
+      (system ? " · @SYSTEM" : "") +
       '</h3><textarea name="body" aria-label="Message" maxlength="600" required placeholder="Write a notification"></textarea><button>Send notification</button><output role="status"></output></form>',
   );
   let form = container.lastElementChild;
   submit(form, async (f, o) => {
     if (
       !confirm(
-        recipient ? "Send to the selected member?" : "Send to all members?",
+        (recipient ? "Send to the selected member" : "Send to all members") +
+          (system ? " as @SYSTEM?" : "?"),
       )
     ) {
       o.textContent = "Cancelled";
       return;
     }
     check(
-      await db.from("web_notices").insert({ recipient, body: f.get("body") }),
+      await db
+        .from("web_notices")
+        .insert({
+          recipient,
+          body: f.get("body"),
+          ...(system ? { service_handle: "SYSTEM" } : {}),
+        }),
     );
     form.reset();
     o.textContent = "Sent.";
   });
 }
+// This tab's sender preference never grants a role. Postgres authorizes every send.
+function actingSystem() {
+  return !!user && sessionStorage.getItem("astra.sender") === user.id;
+}
+function leaveSystem() {
+  sessionStorage.removeItem("astra.sender");
+  go("owner/");
+}
+db.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_OUT") sessionStorage.removeItem("astra.sender");
+});
+// Refresh the visible sender when Back restores an older form.
+window.addEventListener("pageshow",event=>{
+  if(event.persisted) location.reload()
+})

@@ -23,7 +23,9 @@ boot(async () => {
             '"><div class="row"><b class="badge ' +
             esc(n.source) +
             '">' +
-            esc(n.source) +
+            (n.service_handle === "SYSTEM"
+              ? '<a href="community/#system">@SYSTEM</a>'
+              : esc(n.source)) +
             "</b><time>" +
             dateOf(n.created_at) +
             '</time></div><p class="lines">' +
