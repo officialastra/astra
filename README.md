@@ -31,7 +31,7 @@ Visit [Releases](https://github.com/officialastra/astra/releases), select the la
 |---|---|---|
 | Linux | `.deb`, `.AppImage` | In development |
 | Windows | `.exe` | Planned |
-| macOS | TBD | Under consideration |
+| macOS | N/A | Not planned due to Apple platform restrictions |
 
 Once installed, open Astra Launcher, sign in or create an account, connect your gaming accounts and start managing your games.
 
