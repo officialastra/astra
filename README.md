@@ -5,8 +5,6 @@
 
 [Website](https://officialastra.github.io/astra/) • [Downloads](https://github.com/officialastra/astra/releases) • [Discussions](https://github.com/officialastra/astra/discussions) • [Issues](https://github.com/officialastra/astra/issues)
 
-**Which game should Astra support first?** [Tell us about your setup](https://officialastra.github.io/astra/feedback/) or [join the Ideas discussion](https://github.com/officialastra/astra/discussions/3). Include your game, platform and the mod setup you want to switch between.
-
 > [!IMPORTANT]
 > This repository does **NOT** contain the source code for Astra Launcher. It serves as our official website, application distribution platform and community hub. Downloading the repository will only provide website files and public resources. To download Astra Launcher, visit [Releases](https://github.com/officialastra/astra/releases).
 
