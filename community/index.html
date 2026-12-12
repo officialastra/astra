@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <base href="../" />
+    <title>Community · Astra Studios</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#04070d" />
+    <link rel="icon" href="assets/icons/Astra-Icon.svg" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/account.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body data-page="community">
+    <header>
+      <div class="row wrap">
+        <a class="brand" href="./" aria-label="Astra Studios"
+          ><img src="assets/logos/header.svg" alt="Astra Studios"
+        /></a>
+        <nav>
+          <a href="./">Overview</a><a href="downloads/">Downloads</a
+          ><a href="games/">Games</a><a href="mods/">Mods</a
+          ><a class="active" aria-current="page" href="community/">Community</a>
+        </nav>
+        <a class="btn alt" id="account" href="account/login/">Sign in</a>
+      </div>
+    </header>
+    <main>
+      <section class="wrap">
+        <small>Astra Studios</small>
+        <h1>Community</h1>
+        <p>Follow development, ask questions and report bugs on GitHub.</p>
+        <div class="grid">
+          <a
+            class="panel link"
+            href="https://github.com/officialastra/astra/discussions/categories/changelogs-dev-updates"
+            ><h3>Dev updates ↗</h3>
+            <p>Read changelogs and development news.</p></a
+          ><a
+            class="panel link"
+            href="https://github.com/officialastra/astra/discussions"
+            ><h3>Discussions ↗</h3>
+            <p>Suggest a feature or ask for help.</p></a
+          ><a
+            class="panel link"
+            href="https://github.com/officialastra/astra/issues"
+            ><h3>Bug reports ↗</h3>
+            <p>Search existing issues or report a problem.</p></a
+          >
+        </div>
+        <h2>Brand assets</h2>
+        <img
+          alt="Astra Launcher"
+          class="banner"
+          src="assets/banners/Astra-Launcher-Banner.svg"
+        />
+        <div class="row">
+          <a class="text" href="assets/logos/Astra-Studios.svg" download
+            >Logo · SVG</a
+          ><a class="text" href="assets/logos/Astra-Studios.png" download
+            >Logo · PNG</a
+          ><a class="text" href="assets/icons/Astra-Icon.svg" download
+            >Icon · SVG</a
+          ><a class="text" href="assets/icons/Astra-Icon.png" download
+            >Icon · PNG</a
+          ><a
+            class="text"
+            href="assets/banners/Astra-Launcher-Banner.svg"
+            download
+            >Banner · SVG</a
+          ><a
+            class="text"
+            href="assets/banners/Astra-Launcher-Banner.png"
+            download
+            >Banner · PNG</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap row">
+        <span>© 2026 Astra Studios</span><a href="privacy/">Privacy</a
+        ><a href="https://github.com/officialastra/astra">GitHub ↗</a
+        ><a href="community/">Support</a>
+      </div>
+    </footer>
+    <noscript
+      >Enable JavaScript to use Astra Accounts and check downloads.</noscript
+    >
+    <script src="js/vendor/supabase-2.95.3.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+      boot();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+async function catalogue(tab, id) {
+  let title = { games: "Games", mods: "Mods", library: "My library" }[tab];
+  page(
+    title,
+    '<input type="search" aria-label="Search" placeholder="Search ' +
+      title.toLowerCase() +
+      '"><div class="list">Loading…</div>',
+  );
+  let list = main.querySelector(".list"),
+    q = main.querySelector("input");
+  let items = check(
+    await db
+      .from(tab)
+      .select(
+        tab === "library"
+          ? "source,games(title)"
+          : tab === "mods"
+            ? "*,games(title)"
+            : "*",
+      ),
+  );
+  if (id !== serial) return;
+  q.oninput = () => {
+    list.innerHTML =
+      items
+        .filter((i) =>
+          [i.title, i.games?.title, i.description]
+            .join(" ")
+            .toLowerCase()
+            .includes(q.value.toLowerCase()),
+        )
+        .map(
+          (i) =>
+            '<article class="panel"><h3>' +
+            esc(i.title || i.games?.title) +
+            "</h3>" +
+            esc(i.description || "") +
+            "<p>" +
+            esc(
+              i.source || (i.version ? i.games?.title + " · " + i.version : ""),
+            ) +
+            "</p></article>",
+        )
+        .join("") ||
+      "<p>" +
+        (items.length
+          ? "No matches."
+          : tab === "library"
+            ? "Your library is empty. Games added through Astra will appear here."
+            : "No " + tab + " published yet.") +
+        "</p>";
+  };
+  q.oninput();
+}
+boot(() => catalogue(document.body.dataset.page, 1));

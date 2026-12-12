@@ -1,0 +1,42 @@
+.form {
+  max-width: 480px;
+  margin: auto;
+}
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  background: #050b15;
+  border: 1px solid #334361;
+  border-radius: 7px;
+  font: inherit;
+  margin: 6px 0 17px;
+}
+form button {
+  width: 100%;
+  margin-bottom: 12px;
+}
+label {
+  font-size: 14px;
+}
+output {
+  display: block;
+  color: #92c5ff;
+  margin: 10px 0;
+}
+.avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.form {
+  margin: 28px auto;
+}
+form a {
+  display: inline-block;
+  margin-top: 12px;
+}
+.form p {
+  overflow-wrap: anywhere;
+}
